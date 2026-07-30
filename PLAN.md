@@ -75,11 +75,21 @@ placeholder.
 
 ## 4. Screens
 
-1. **Fridge** (home) — quick-add form (category icon picker, title, shelf-life
-   stepper) + list of active leftovers sorted by soonest-to-expire, each with
-   Eaten/Toss actions.
-2. **History** — eaten-vs-tossed ratio bar + log of resolved items.
-3. **Settings** — daily reminder toggle, reset all data.
+1. **Fridge** (home) — "Add leftover" button opens a modal (quick-pick preset
+   chips + custom entry: category icon picker, title, shelf-life stepper) +
+   list of active leftovers sorted by soonest-to-expire, each with Eaten/Toss
+   actions.
+2. **Stats** — summary tiles (in fridge / eaten / tossed), eaten-vs-tossed
+   donut chart, added-per-day bar chart (last 7 days).
+3. **History** — log of resolved items.
+4. **Settings** — daily reminder toggle, reset all data.
+
+> Revision note: the first version had the add-form inline on the Fridge
+> screen and no Stats screen. Feedback: an inline form that just submits
+> silently reads as broken ("I tap Add and nothing happens") — users expect
+> a button to *open* a form. Reworked as a modal with an explicit trigger,
+> added 14 quick-pick food presets, and added the Stats screen (now a
+> required screen for every app in this portfolio, not just this one).
 
 ---
 
@@ -90,19 +100,22 @@ placeholder.
    professional, food-app calibration) — not copied 1:1, own teal palette.
 3. Palette (section 2), `npm run icons`.
 4. Schema (section 3), `leftovers.ts`/`settings.ts` data layer.
-5. Screens + bottom nav (lucide icons, English UI).
-6. Daily reminder + haptics on resolve actions.
-7. `npm run verify`.
-8. Notify the user, wait for manual review via Expo Go.
+5. Screens + bottom nav (lucide icons, English UI), modal add-flow with presets.
+6. Stats screen (`DonutChart`/`BarChart`).
+7. Daily reminder + haptics on resolve actions.
+8. `npm run verify`.
+9. Notify the user, wait for manual review via Expo Go.
 
 ---
 
 ## 6. Readiness checklist
 
-- [x] `npm run verify` — all steps green (tsc, 5 unit tests, check-rules, expo export)
+- [x] `npm run verify` — all steps green (tsc, unit tests, check-rules, expo export)
 - [x] No leftover `__PLACEHOLDER__`
 - [x] `items.example.ts` removed, replaced with `leftovers.ts`/`settings.ts`
 - [x] Both enabled permissions justified above (section 0.2)
 - [x] Empty states: empty fridge, empty history
 - [x] `daysLeft`/`freshnessLabel` covered by unit tests (pure function, no DB)
+- [x] Add flow is an explicit modal, not a silent inline form
+- [x] Stats screen with donut + bar chart
 - [ ] Manual review via Expo Go (next step — waiting on the user)

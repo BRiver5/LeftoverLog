@@ -41,6 +41,29 @@ export async function countByStatus(): Promise<{ eaten: number; tossed: number }
   return result;
 }
 
+export async function countAddedPerDay(days = 7): Promise<{ label: string; value: number }[]> {
+  const db = await getDb();
+  const since = new Date(Date.now() - (days - 1) * 24 * 60 * 60 * 1000);
+  since.setHours(0, 0, 0, 0);
+  const rows = await db.getAllAsync<{ day: string; count: number }>(
+    `SELECT substr(added_at, 1, 10) as day, COUNT(*) as count
+     FROM leftovers
+     WHERE added_at >= ?
+     GROUP BY day;`,
+    [since.toISOString()]
+  );
+
+  const result: { label: string; value: number }[] = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const found = rows.find((r) => r.day === key);
+    result.push({ label: d.toLocaleDateString(undefined, { weekday: "narrow" }), value: found?.count ?? 0 });
+  }
+  return result;
+}
+
 export async function addLeftover(params: {
   title: string;
   category: string;

@@ -1,11 +1,12 @@
 import { Link, usePathname } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Refrigerator, ScrollText, Settings } from "lucide-react-native";
+import { ChartColumn, Refrigerator, ScrollText, Settings } from "lucide-react-native";
 import { useTheme } from "../theme";
 
 const TABS = [
   { href: "/", label: "Fridge", Icon: Refrigerator },
+  { href: "/stats", label: "Stats", Icon: ChartColumn },
   { href: "/history", label: "History", Icon: ScrollText },
   { href: "/settings", label: "Settings", Icon: Settings },
 ] as const;
